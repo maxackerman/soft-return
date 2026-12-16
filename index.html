@@ -32,9 +32,9 @@
 
 <h1>Find U+2028</h1>
 
-<p>Soft returns from Figma get pasted into HTML as invisible U+2028 (Line Separator) characters. This bookmarklet finds them and outlines each offending element in red.</p>
+<p>Soft returns from Figma get pasted into HTML as invisible U+2028 (Line Separator) characters. This bookmarklet finds them and marks each one in place with a red ↵.</p>
 
-<a class="bookmarklet" href="javascript:(()=>{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);const h=[];let n;while(n=w.nextNode()){if(n.nodeValue.includes('%E2%80%A8')){h.push(n.parentElement);n.parentElement.style.outline='2px solid red';}}console.log(`Found ${h.length} element(s) with U+2028:`,h);alert(`Found ${h.length} element(s) with U+2028`);})();">Find U+2028</a>
+<a class="bookmarklet" href="javascript:(()=>{const C='%E2%80%A8';if(!document.getElementById('u2028-style')){const st=document.createElement('style');st.id='u2028-style';st.textContent='.u2028-mark{background:red;color:#fff;font:bold 12px/1 monospace;padding:1px 3px;border-radius:2px}.u2028-mark::before{content:\'\\21B5\'}';document.head.appendChild(st);}const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.nodeValue.includes(C)?(n.parentElement.closest('script,style,textarea,.u2028-mark')?2:1):2});const ts=[];let n;while(n=w.nextNode())ts.push(n);const m=[];ts.forEach(t=>{const f=document.createDocumentFragment();t.nodeValue.split(C).forEach((p,i)=>{if(i){const s=document.createElement('span');s.className='u2028-mark';s.title='U+2028';s.textContent=C;f.appendChild(s);m.push(s);}if(p)f.appendChild(document.createTextNode(p));});t.replaceWith(f);});if(m[0])m[0].scrollIntoView({block:'center'});console.log(`Found ${m.length} U+2028 character(s):`,m);alert(`Found ${m.length} U+2028 character(s)`);})();">Find U+2028</a>
 
 <ol>
   <li>Show your bookmarks bar (<code>⌘⇧B</code> or <code>Ctrl+Shift+B</code>).</li>
